@@ -104,6 +104,15 @@ paths:
           description: Unauthorized
         '403':
           description: Forbidden
+        '429':
+          description: >-
+            Rate limit exceeded. Each OAuth client may send at most 1 message
+            per second.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: integer
         '500':
           description: Internal server error
   /agents/fetchAgentResponse:
